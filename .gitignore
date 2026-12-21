@@ -8,6 +8,18 @@
 *.lock
 auth.json
 
+# Repo
+*.code-workspace
+# Maintainer's private notes for agents, kept in a separate repository
+agents/
+
 # Claude
+/.ctxsync*
 /.claude*
 /venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
