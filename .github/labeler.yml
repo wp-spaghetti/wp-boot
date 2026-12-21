@@ -1,18 +1,39 @@
-# Auto-label PRs based on changed files
-'area: core':
-- any: ['*.php', '*.sh', '*.txt']
+# Auto-label PRs based on changed files.
+# Syntax required by actions/labeler v5 and above.
+"area: core":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "*.php"
+          - "*.sh"
+          - "*.txt"
 
-'area: tests':
-- any: ['tests/**']
+"area: tests":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "tests/**"
 
-'area: docs':
-- any: ['*.md', 'docs/**']
+"area: docs":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "*.md"
+          - "docs/**"
 
-'area: ci/cd':
-- any: ['.github/**']
+"area: ci/cd":
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"
 
-'area: dependencies':
-- any: ['composer*.json', 'composer*.lock']
+"area: dependencies":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "composer*.json"
+          - "composer*.lock"
 
-'area: config':
-- any: ['*.dist', '*.json', '*.xml', '*.yml', '*.yaml']
+"area: config":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "*.dist"
+          - "*.json"
+          - "*.xml"
+          - "*.yml"
+          - "*.yaml"
