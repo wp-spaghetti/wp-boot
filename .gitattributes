@@ -2,5 +2,5 @@
 /.github export-ignore
 /.gitattributes export-ignore
 /.releaserc.json export-ignore
-/codecov.yml export-ignore
+/AGENTS.md export-ignore
 /commitlint.config.mjs export-ignore
