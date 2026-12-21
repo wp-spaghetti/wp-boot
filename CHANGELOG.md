@@ -1,3 +1,14 @@
+## [1.2.2](https://github.com/wp-spaghetti/wp-boot/compare/v1.2.1...v1.2.2) (2026-12-21)
+
+### Dependencies
+
+* **deps:** update johnpbloch/wordpress requirement from 6.9.4 to 7.2.0 ([#20](https://github.com/wp-spaghetti/wp-boot/issues/20)) ([7efc854](https://github.com/wp-spaghetti/wp-boot/commit/7efc854de25ddd221d49337b6e05857827c62919))
+
+### Documentation
+
+* add AGENTS.md ([10d9f14](https://github.com/wp-spaghetti/wp-boot/commit/10d9f14ef774858c91912a68fe6c0f1ddcd02c46))
+* **contributing:** describe the actual tooling and GitHub Flow ([d33a7f4](https://github.com/wp-spaghetti/wp-boot/commit/d33a7f4643e8cf8789e37c7c094957364c25e623))
+
 # Changelog
 
 All notable changes to this project will be documented in this file.
