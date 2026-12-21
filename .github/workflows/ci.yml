@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # The job name is the status check .github/rulesets/required-checks.json
+  # waits for: renaming it blocks every pull request until the ruleset follows.
+  lint:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    steps:
+      - uses: actions/checkout@v7
+
+      # 8.4, not the 8.1 floor of composer.json: .php-cs-fixer.dist.php itself
+      # uses PHP 8.4 syntax (new without parentheses).
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer
+          coverage: none
+
+      # --no-check-all: johnpbloch/wordpress is pinned to an exact version on
+      # purpose, and --strict would turn Composer's warning about exact
+      # constraints into a failure.
+      - name: Validate composer.json
+        run: composer validate --strict --no-check-all
+
+      # --no-scripts: post-cmd.sh syncs WordPress into ../../public, which is
+      # outside the checkout and has nothing to check here.
+      - name: Install dependencies
+        run: composer install --no-progress --no-interaction --no-scripts
+
+      - name: Check composer.json normalization
+        run: composer normalize --dry-run
+
+      - name: Lint the PHP files
+        run: composer lint
+
+      - name: Lint the shell scripts
+        run: |
+          sudo apt-get update && sudo apt-get install -y shellcheck
+          shellcheck -x post-cmd.sh .github/scripts/*.sh
